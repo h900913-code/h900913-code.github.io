@@ -78,6 +78,21 @@ pageDescription: "Academic homepage of Park Jeonghyeon, who completed doctoral c
 
 <section class="section-block">
   <div class="section-heading">
+    <p class="section-kicker">News</p>
+    <h2>News</h2>
+  </div>
+  <div class="section-panel">
+    <ul class="compact-list">
+      <li><strong>Jun 2026</strong> — Presented at the 2026 KAIDEC Summer Conference (Dongseo University Centum Campus): "The Translation and Reconstruction of Climate Change Agendas in International Development Cooperation."</li>
+      <li><strong>Nov 2025</strong> — Presented at the 2025 Conference of the Korean Association for Environmental Sociology.</li>
+      <li><strong>2025</strong> — Selected for the FREE Doctoral Fellowship Initiative (2025, 2026).</li>
+      <li><strong>Oct 2024</strong> — Co-authored article published in the Journal of Peace and Unification Studies.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
     <p class="section-kicker">About</p>
     <h2>Research Profile</h2>
   </div>

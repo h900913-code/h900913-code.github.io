@@ -78,6 +78,21 @@ pageDescription: "환경 커뮤니케이션과 텍스트 마이닝을 연구하�
 
 <section class="section-block">
   <div class="section-heading">
+    <p class="section-kicker">News</p>
+    <h2>소식</h2>
+  </div>
+  <div class="section-panel">
+    <ul class="compact-list">
+      <li><strong>2026.06</strong> — 2026 국제개발협력학회 하계학술대회(동서대학교 센텀캠퍼스) 발표: 「기후변화 국제개발협력 의제의 번역과 재구성」</li>
+      <li><strong>2025.11</strong> — 2025 한국환경사회학회 정기학술대회 발표: 국내 환경커뮤니케이션 분야 텍스트 마이닝 방법론 검토</li>
+      <li><strong>2025</strong> — FREE Doctoral Fellowship Initiative 선정(2025·2026)</li>
+      <li><strong>2024.10</strong> — 「통일과 평화」 공저 논문 게재: 김정은 시기 북한 재생에너지 연구 동향</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
     <p class="section-kicker">About</p>
     <h2>연구 소개</h2>
   </div>
