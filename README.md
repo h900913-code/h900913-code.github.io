@@ -21,6 +21,15 @@
 
 학술 활동, 연구 관심사, 논문 및 발표, 프로젝트, 연락처를 정리해 공개하는 정적 개인 웹사이트입니다.
 
+## 실적·이력 데이터 (SSoT)
+
+`src/_data/cv.json` 한 곳이 실적·이력의 단일 정본입니다. 홈페이지(연구성과·프로젝트·학력·경력)와 아래 산출물이 모두 여기서 파생됩니다.
+
+- `python tools/export_cv.py` — 지원서용 실적목록(한/영 md) + BibTeX → `exports/`
+- `python tools/build_cv_pdf.py` — 제출용 문서형 CV PDF(한/영) → `exports/Park_Jeonghyeon_CV_ko.pdf`, `_en.pdf` (Chrome/Edge headless 필요)
+
+실적·이력을 추가/수정할 때는 `cv.json`만 고치고, 위 스크립트를 다시 돌린 뒤 홈페이지는 빌드해서 배포합니다.
+
 ## 기술 스택
 
 - 정적 사이트 생성기: [Eleventy (11ty)](https://www.11ty.dev/) v3

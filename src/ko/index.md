@@ -147,26 +147,13 @@ pageDescription: "환경 커뮤니케이션과 텍스트 마이닝을 연구하�
     <p class="section-kicker">Education</p>
     <h2>학력</h2>
     <div class="timeline-list">
+      {% for e in cv.education -%}
       <div class="timeline-item">
-        <p class="timeline-date">2023년 9월 ~ 현재</p>
-        <h3>환경계획학 박사수료</h3>
-        <p>서울대학교 환경대학원, 서울</p>
+        <p class="timeline-date">{{ e.period[lang] }}</p>
+        <h3>{{ e.degree[lang] }}</h3>
+        <p>{{ e.inst[lang] }}</p>
       </div>
-      <div class="timeline-item">
-        <p class="timeline-date">2021년 9월 ~ 2023년 8월</p>
-        <h3>환경계획학 박사과정</h3>
-        <p>서울대학교 환경대학원, 서울</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">2021년 8월</p>
-        <h3>환경계획학 석사</h3>
-        <p>서울대학교 환경대학원, 서울</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">2019년 8월</p>
-        <h3>정치외교학 학사 / 사회학 이중전공</h3>
-        <p>고려대학교 정치경제대학, 서울</p>
-      </div>
+      {% endfor -%}
     </div>
   </div>
 
@@ -174,36 +161,13 @@ pageDescription: "환경 커뮤니케이션과 텍스트 마이닝을 연구하�
     <p class="section-kicker">Experience</p>
     <h2>주요 경력</h2>
     <div class="timeline-list">
+      {% for e in cv.experience -%}
       <div class="timeline-item">
-        <p class="timeline-date">2024년 1월 ~ 현재</p>
-        <h3>대표조교(법인)</h3>
-        <p>서울대학교 관악학생생활관</p>
+        <p class="timeline-date">{{ e.period[lang] }}</p>
+        <h3>{{ e.role[lang] }}</h3>
+        <p>{{ e.org[lang] }}</p>
       </div>
-      <div class="timeline-item">
-        <p class="timeline-date">2021년 2월 ~ 2023년 12월</p>
-        <h3>대표조교</h3>
-        <p>서울대학교 관악학생생활관</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">2020년 1월 ~ 2021년 1월</p>
-        <h3>동조교</h3>
-        <p>서울대학교 관악학생생활관</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">2019년 7월 ~ 2019년 12월</p>
-        <h3>공정무역 교육 강사</h3>
-        <p>(재)아름다운커피</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">2019년 4월 ~ 2019년 12월</p>
-        <h3>세계시민교육 강사</h3>
-        <p>국제개발협력민간협의회(KCOC)</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">2018년 3월 ~ 2019년 2월</p>
-        <h3>조림사업장 관리 봉사단원</h3>
-        <p>푸른아시아 몽골지부</p>
-      </div>
+      {% endfor -%}
     </div>
   </div>
 </section>

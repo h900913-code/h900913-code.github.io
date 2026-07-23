@@ -147,26 +147,13 @@ pageDescription: "Academic homepage of Park Jeonghyeon, who completed doctoral c
     <p class="section-kicker">Education</p>
     <h2>Academic Training</h2>
     <div class="timeline-list">
+      {% for e in cv.education -%}
       <div class="timeline-item">
-        <p class="timeline-date">Sept. 2023 ~ Present</p>
-        <h3>Ph.D. Coursework Completed in Environmental Planning</h3>
-        <p>Graduate School of Environmental Studies, Seoul National University, Seoul</p>
+        <p class="timeline-date">{{ e.period[lang] }}</p>
+        <h3>{{ e.degree[lang] }}</h3>
+        <p>{{ e.inst[lang] }}</p>
       </div>
-      <div class="timeline-item">
-        <p class="timeline-date">Sept. 2021 ~ Aug. 2023</p>
-        <h3>Doctoral Coursework in Environmental Planning</h3>
-        <p>Graduate School of Environmental Studies, Seoul National University, Seoul</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">Aug. 2021</p>
-        <h3>Master of Environmental Planning</h3>
-        <p>Graduate School of Environmental Studies, Seoul National University, Seoul</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">Aug. 2019</p>
-        <h3>B.A. in Political Science & Diplomacy / Double Major in Sociology</h3>
-        <p>College of Political Science & Economics, Korea University, Seoul</p>
-      </div>
+      {% endfor -%}
     </div>
   </div>
 
@@ -174,36 +161,13 @@ pageDescription: "Academic homepage of Park Jeonghyeon, who completed doctoral c
     <p class="section-kicker">Experience</p>
     <h2>Professional Experience</h2>
     <div class="timeline-list">
+      {% for e in cv.experience -%}
       <div class="timeline-item">
-        <p class="timeline-date">Jan. 2024 ~ Present</p>
-        <h3>Representative Resident Director (Corporation)</h3>
-        <p>SNU Gwanak Residence Halls</p>
+        <p class="timeline-date">{{ e.period[lang] }}</p>
+        <h3>{{ e.role[lang] }}</h3>
+        <p>{{ e.org[lang] }}</p>
       </div>
-      <div class="timeline-item">
-        <p class="timeline-date">Feb. 2021 ~ Dec. 2023</p>
-        <h3>Representative Resident Director</h3>
-        <p>SNU Gwanak Residence Halls</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">Jan. 2020 ~ Jan. 2021</p>
-        <h3>Resident Advisor</h3>
-        <p>SNU Gwanak Residence Halls</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">Jul. 2019 ~ Dec. 2019</p>
-        <h3>Fair Trade Education Instructor</h3>
-        <p>Beautiful Coffee Foundation</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">Apr. 2019 ~ Dec. 2019</p>
-        <h3>Global Citizenship Education Instructor</h3>
-        <p>Korea NGO Council for Overseas Development Cooperation</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-date">Mar. 2018 ~ Feb. 2019</p>
-        <h3>Afforestation Site Manager</h3>
-        <p>Green Asia Network Mongolia Office</p>
-      </div>
+      {% endfor -%}
     </div>
   </div>
 </section>

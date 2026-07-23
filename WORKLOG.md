@@ -2,6 +2,29 @@
 
 ---
 
+## 2026-07-23 (7일차 - cv.json SSoT 통합 + 제출용 PDF CV 생성)
+
+### 작업 목표
+
+- 실적 최신화와 함께, 제출용 PDF로 바로 쓸 수 있는 CV를 만들고 싶다는 요청에서 시작
+- 확인 결과 `cv.json`은 실적(논문·발표·수상 등)만 담고 있었고, 홈페이지(`publications.md`/`projects.md`/`index.md`)는 모두 HTML로 하드코딩되어 있어 "한 곳만 고치면 양쪽 다 반영"이 안 되는 상태였음 → SSoT를 실제로 통합
+
+### 수행 내용
+
+- `cv.json`에 `profile`·`education`·`experience`·`languages`·`skills`, 그리고 각 논문·프로젝트의 홈페이지용 요약문(`takeaway`/`desc`)을 추가해 이력·요약까지 포함하는 완전한 단일 정본으로 확장
+- `eleventy.config.js`에 `cvDate`/`mdBold`/`rtrimDot`/`byRole`/`sortByDateDesc` 필터를 추가하고, `publications.md`·`projects.md`(한/영)와 `index.md`의 학력·경력 타임라인을 `cv.json` 루프 렌더로 전환(하드코딩 제거)
+- `tools/build_cv_pdf.py` 신규 작성 — `cv.json` → 문서형 학술 CV HTML(한/영) → Chrome headless로 A4 PDF 렌더(`exports/Park_Jeonghyeon_CV_ko.pdf`, `_en.pdf`). 기존 `export_cv.py`(md·BibTeX 생성)와 별개 도구
+- 로컬 빌드(Playwright 번들 node)와 스크린샷으로 항목 수·날짜·저자표기·markdown 깨짐 여부를 실제 검증
+- 사용자 피드백 반영: 학위 상태에서 "(학위논문 작성 중)" 제거, 연구관심에서 "남북 환경 협력"·"에너지 정책" 제거, 논문·발표 저자명 볼드 해제(제목만 볼드로 가독성 개선), 장학 항목의 기관명 축약(New York 제거로 한 줄 정리), 연구 프로젝트 항목을 경력과 동일한 틀(제목+우측 기간 / 기관)로 재구성해 두 줄일 때의 가독성 문제 해소, PDF 헤더 연락처에서 GitHub·홈페이지 주소 제거(이메일만 유지)
+
+### 검증 및 다음
+
+- Eleventy 로컬 빌드 정상(13 파일, 에러 0), 국·영문 PDF 각 3쪽 정상 생성
+- 이번 변경은 로컬 커밋까지만 — 홈페이지 저장소가 public이라 push(=GitHub Pages 자동 배포)는 별도 승인 필요
+- 다음: 배포 여부 결정, `src/ko|en/contact.md` 등 나머지 페이지에 남아 있는 "남북 환경 협력" 문구 정리 여부 확인
+
+---
+
 ## 2026-03-20 (6일차 - 논문/발표 링크 및 문서 정리)
 ### 작업 목표
 
