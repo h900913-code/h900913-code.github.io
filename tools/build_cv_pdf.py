@@ -58,11 +58,11 @@ def links_html(it):
 
 LABELS = {
     "ko": {"interests": "연구 관심 분야", "education": "학력", "thesis": "학위논문",
-           "journal": "학술지 논문", "first": "주저자", "co": "공동저자", "other": "기타 저술",
+           "journal": "학술지 논문", "first": "주저자", "co": "공동저자", "report": "연구보고서", "forth": "발표 예정 (채택)", "service": "학회·연구모임 활동",
            "present": "학술 발표", "award": "수상", "sch": "장학", "proj": "연구 프로젝트",
            "exp": "경력", "lang": "사용 언어", "skill": "연구 도구", "updated": "기준일"},
     "en": {"interests": "Research Interests", "education": "Education", "thesis": "Thesis",
-           "journal": "Journal Articles", "first": "First Author", "co": "Co-Author", "other": "Other Writings",
+           "journal": "Journal Articles", "first": "First Author", "co": "Co-Author", "report": "Research Report", "forth": "Forthcoming (Accepted)", "service": "Academic Service & Research Community",
            "present": "Conference Presentations", "award": "Awards & Honors", "sch": "Scholarships & Fellowships",
            "proj": "Research Projects", "exp": "Professional Experience", "lang": "Languages",
            "skill": "Skills & Tools", "updated": "As of"},
@@ -142,7 +142,7 @@ def build_html(lang):
 
     # ---- journal articles ----
     o.append(f'<section><h2>{H["journal"]}</h2>')
-    for role in ("first", "co", "other"):
+    for role in ("first", "co"):
         items = sorted([a for a in d["journal_articles"] if a["role"] == role],
                        key=lambda x: x["date"], reverse=True)
         if not items:
@@ -155,19 +155,32 @@ def build_html(lang):
         o.append('</ol>')
     o.append('</section>')
 
-    # ---- presentations ----
-    o.append(f'<section><h2>{H["present"]}</h2>')
-    for role in ("first", "co"):
-        items = sorted([x for x in d["presentations"] if x["role"] == role],
-                       key=lambda x: x["date"], reverse=True)
+    # ---- reports · presentations ----
+    groups = [("report", d["reports"], None), ("forth", d["forthcoming"], "present")]
+    groups += [(r, [x for x in d["presentations"] if x["role"] == r], None) for r in ("first", "co")]
+    for role, rows, opens in groups:
+        if role == "report":
+            o.append(f'<h2>{H["report"]}</h2>')
+        if opens:
+            o.append(f'</section><section><h2>{H[opens]}</h2>')
+        items = sorted(rows, key=lambda x: x["date"], reverse=True)
         if not items:
             continue
-        o.append(f'<h3>{H[role]}</h3><ol class="pubs">')
+        o.append(('' if role == "report" else f'<h3>{H[role]}</h3>') + '<ol class="pubs">')
         for a in items:
             note = f' {esc(L(a["note"], lang))}' if L(a["note"], lang) else ""
             o.append(f'<li>{authors_html(L(a["authors"], lang))}. <span class="p-title">{bold(L(a["title"], lang))}</span>. '
                      f'<em>{esc(L(a["venue"], lang))}</em>. {datestr(a["date"], lang)}.{note}{links_html(a)}</li>')
         o.append('</ol>')
+    o.append('</section>')
+
+    # ---- service ----
+    o.append(f'<section><h2>{H["service"]}</h2>')
+    for e in d["service"]:
+        o.append('<div class="entry"><div class="entry-head">'
+                 f'<span class="entry-title">{esc(L(e["role"], lang))}</span>'
+                 f'<span class="entry-date">{esc(L(e["period"], lang))}</span></div>'
+                 f'<div class="entry-sub">{esc(L(e["org"], lang))}</div></div>')
     o.append('</section>')
 
     # ---- awards ----
@@ -267,6 +280,10 @@ def main():
             pp.unlink()
         ok = render_pdf(hp, pp, browser)
         ok_all = ok_all and ok
+        if ok:  # 홈페이지의 「CV (PDF)」 버튼이 여는 파일
+            site = ROOT / "src" / "assets" / "cv"
+            site.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(pp, site / pname)
         sz = pp.stat().st_size if ok else 0
         pages = pdf_page_count(pp) if ok else "-"
         print(f"[{lang}] {'OK ' if ok else 'FAIL'}  {pname}  ({sz:,} B, ~{pages}p)")

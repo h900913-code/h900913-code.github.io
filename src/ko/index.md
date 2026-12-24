@@ -7,16 +7,16 @@ pageDescription: "환경 커뮤니케이션과 텍스트 마이닝을 연구하�
   <div class="hero-copy">
     <p class="eyebrow">Environmental Planning · Climate Communication · Text Mining</p>
     <h1 class="hero-display">환경과 데이터를 함께 읽는 연구자 박정현</h1>
-    <p class="hero-summary">서울대학교 환경대학원 환경계획학 박사수료 상태로 연구를 이어가고 있으며, 기후 위기 담론, 에너지 정책, 남북 환경 협력 연구를 중심으로 환경 커뮤니케이션과 텍스트 마이닝을 연결합니다.</p>
+    <p class="hero-summary">서울대학교 환경대학원 환경계획학 박사수료 상태로 연구를 이어가고 있으며, 기후위기 담론을 중심으로 환경 커뮤니케이션과 텍스트 마이닝을 연결합니다.</p>
 
     <div class="hero-actions">
       <a class="button button-primary" href="/ko/publications/">연구성과 보기</a>
       <a class="button button-secondary" href="/ko/contact/">연락하기</a>
+      <a class="button button-secondary" href="/assets/cv/Park_Jeonghyeon_CV_ko.pdf">CV (PDF)</a>
     </div>
 
     <ul class="pill-list">
       <li>기후위기 담론 분석</li>
-      <li>에너지 정책</li>
       <li>토픽 모델링</li>
       <li>네트워크 분석</li>
     </ul>
@@ -51,18 +51,18 @@ pageDescription: "환경 커뮤니케이션과 텍스트 마이닝을 연구하�
       <span class="snapshot-value">2021~</span>
       <span class="snapshot-label">박사수료</span>
     </div>
-    <p>2023년 9월부터 박사수료 상태로 연구 지속</p>
+    <p>2023년 8월 수료 후 연구 지속</p>
   </div>
   <div class="snapshot-card">
     <div>
-      <span class="snapshot-value">4편</span>
+      <span class="snapshot-value">{{ cv.journal_articles | length }}편</span>
       <span class="snapshot-label">학술지 논문</span>
     </div>
     <p>주저자 및 공동저자 논문 게재</p>
   </div>
   <div class="snapshot-card">
     <div>
-      <span class="snapshot-value">9건</span>
+      <span class="snapshot-value">{{ cv.presentations | length }}건</span>
       <span class="snapshot-label">학회 발표</span>
     </div>
     <p>국내외 학술대회 발표 경험</p>
@@ -78,15 +78,14 @@ pageDescription: "환경 커뮤니케이션과 텍스트 마이닝을 연구하�
 
 <section class="section-block">
   <div class="section-heading">
-    <p class="section-kicker">News</p>
-    <h2>소식</h2>
+    <p class="section-kicker">Recent</p>
+    <h2>최근 실적</h2>
   </div>
   <div class="section-panel">
     <ul class="compact-list">
-      <li><strong>2026.06</strong> — 2026 국제개발협력학회 하계학술대회(동서대학교 센텀캠퍼스) 발표: 「기후변화 국제개발협력 의제의 번역과 재구성」</li>
-      <li><strong>2025.11</strong> — 2025 한국환경사회학회 정기학술대회 발표: 국내 환경커뮤니케이션 분야 텍스트 마이닝 방법론 검토</li>
-      <li><strong>2025</strong> — FREE Doctoral Fellowship Initiative 선정(2025·2026)</li>
-      <li><strong>2024.10</strong> — 「통일과 평화」 공저 논문 게재: 김정은 시기 북한 재생에너지 연구 동향</li>
+      {% for w in cv.presentations.concat(cv.journal_articles) | sortByDateDesc -%}{% if loop.index <= 5 %}
+      <li><strong>{{ w.date | cvDate(lang) }}</strong> — {{ w.title[lang] }}. {{ w.venue[lang] }}</li>
+      {% endif %}{% endfor -%}
     </ul>
   </div>
 </section>
@@ -97,8 +96,8 @@ pageDescription: "환경 커뮤니케이션과 텍스트 마이닝을 연구하�
     <h2>연구 소개</h2>
   </div>
   <div class="section-panel">
-    <p>박정현은 서울대학교 환경대학원 환경계획학 박사수료 상태로 연구를 이어가고 있습니다. 환경 커뮤니케이션과 텍스트 마이닝을 주요 연구 관심사로 삼아, 기후 위기 담론 분석, 에너지 정책, 남북 환경 연구 협력 등의 주제를 탐구하고 있습니다.</p>
-    <p>고려대학교에서 정치외교학과 사회학을 이중전공으로 학사 학위를 취득했으며, 서울대학교 환경대학원에서 환경계획학 석사 학위를 받았습니다. 사회과학적 문제의식과 데이터 분석 방법론을 함께 사용하는 연구를 지향합니다.</p>
+    <p>박정현은 서울대학교 환경대학원 환경계획학 박사수료 상태로 연구를 이어가고 있습니다. 환경 커뮤니케이션과 텍스트 마이닝을 주요 연구 관심사로 삼아, 뉴스 기사와 댓글에 나타난 기후위기 담론을 분석하고 있습니다.</p>
+    <p>고려대학교에서 정치외교학과 사회학을 이중전공으로 학사 학위를 취득했으며, 서울대학교 환경대학원에서 도시계획학 석사 학위를 받았습니다. 사회과학적 문제의식과 데이터 분석 방법론을 함께 사용하는 연구를 지향합니다.</p>
   </div>
 </section>
 

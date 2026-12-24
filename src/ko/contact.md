@@ -31,9 +31,7 @@ pageDescription: "박정현의 연락처와 외부 프로필 정보입니다."
     <ul class="pill-list">
       <li>환경 커뮤니케이션</li>
       <li>기후위기 담론 분석</li>
-      <li>에너지 정책</li>
       <li>텍스트 마이닝</li>
-      <li>남북 환경 협력</li>
     </ul>
     <p class="note-text">외부 프로필은 현재 GitHub를 우선 공개하고 있습니다.</p>
   </section>

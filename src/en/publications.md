@@ -46,9 +46,11 @@ pageDescription: "Journal articles, conference presentations, awards, and schola
 </div>
 {% endfor %}
 
-### Other Publications
+---
 
-{% for a in cv.journal_articles | byRole("other") | sortByDateDesc -%}
+## Research Report
+
+{% for a in cv.reports | sortByDateDesc -%}
 <div class="pub-item">
   <div class="pub-title">{{ a.title[lang] }}</div>
   <div class="pub-meta">{{ a.authors[lang] | mdBold | rtrimDot | safe }}. {{ a.venue[lang] }}. {{ a.date | cvDate(lang) }}.{% if a.note[lang] %} {{ a.note[lang] }}{% endif %}</div>
@@ -60,6 +62,16 @@ pageDescription: "Journal articles, conference presentations, awards, and schola
 ---
 
 ## Conference Presentations
+
+### Forthcoming (Accepted)
+
+{% for p in cv.forthcoming | sortByDateDesc -%}
+<div class="pub-item">
+  <div class="pub-title">{{ p.title[lang] }}</div>
+  <div class="pub-meta">{{ p.authors[lang] | mdBold | rtrimDot | safe }}. {{ p.venue[lang] }}. {{ p.date | cvDate(lang) }}.{% if p.note[lang] %} <em>{{ p.note[lang] }}</em>{% endif %}</div>
+  {% if p.links | length %}<div class="pub-links">{% for l in p.links %}<a class="pub-link" href="{{ l.url }}">{{ l.label }}</a> {% endfor %}</div>{% endif %}
+</div>
+{% endfor %}
 
 ### First Author
 
@@ -80,6 +92,16 @@ pageDescription: "Journal articles, conference presentations, awards, and schola
   {% if p.links | length %}<div class="pub-links">{% for l in p.links %}<a class="pub-link" href="{{ l.url }}">{{ l.label }}</a> {% endfor %}</div>{% endif %}
 </div>
 {% endfor %}
+
+---
+
+## Academic Service & Research Community
+
+<ul class="cv-list">
+{% for s in cv.service -%}
+  <li><strong>{{ s.role[lang] }}</strong> ({{ s.period[lang] }}) — {{ s.org[lang] }}</li>
+{% endfor -%}
+</ul>
 
 ---
 

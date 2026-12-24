@@ -6,7 +6,7 @@ pageDescription: "Research themes and methods of Park Jeonghyeon in environmenta
 <div class="page-intro">
   <p class="eyebrow">Research Agenda</p>
   <h1>Research Interests</h1>
-  <p>Working at the intersection of environmental communication and text mining, he studies how the climate crisis is represented, communicated, and contested across media and online public spheres. Drawing on large-scale text such as news articles and comments, he applies topic modeling, network analysis, and content analysis to examine the structure and change of climate discourse, combining social-scientific inquiry with computational methods. From climate crisis discourse, his work extends to the social acceptance of energy policy, inter-Korean environmental and renewable-energy research cooperation, and the analysis of IPCC assessment reports.</p>
+  <p>Working at the intersection of environmental communication and text mining, he studies how the climate crisis is represented, communicated, and contested across media and online public spheres. Drawing on large-scale text such as news articles and comments, he applies topic modeling, network analysis, and content analysis to examine the structure and change of climate discourse, combining social-scientific inquiry with computational methods. From climate crisis discourse, his work extends to climate agendas in international development cooperation and cross-national comparison of disaster coverage.</p>
 </div>
 
 <div class="feature-grid">
@@ -29,9 +29,9 @@ pageDescription: "Research themes and methods of Park Jeonghyeon in environmenta
     <h2>Related Research Topics</h2>
     <ul class="compact-list">
       <li>Climate crisis discourse analysis</li>
-      <li>Energy policy and social acceptance</li>
-      <li>Inter-Korean climate change and renewable energy research cooperation</li>
-      <li>IPCC Assessment Report analysis</li>
+      <li>Agendas in news articles and reader comments</li>
+      <li>Coverage of climate change and international development cooperation</li>
+      <li>Cross-national comparison of disaster coverage</li>
     </ul>
   </section>
 

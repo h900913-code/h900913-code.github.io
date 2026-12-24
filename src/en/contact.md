@@ -31,9 +31,7 @@ pageDescription: "Contact details and external profile links for Park Jeonghyeon
     <ul class="pill-list">
       <li>Environmental Communication</li>
       <li>Climate Crisis Discourse</li>
-      <li>Energy Policy</li>
       <li>Text Mining</li>
-      <li>Inter-Korean Environmental Cooperation</li>
     </ul>
     <p class="note-text">GitHub is currently the primary external profile linked from this site.</p>
   </section>

@@ -40,7 +40,7 @@
     "name": {{ site.name[lang] | dump | safe }},
     "url": {{ (site.url + page.url) | dump | safe }},
     "image": {{ (site.url + "/assets/images/profile.jpg") | dump | safe }},
-    "jobTitle": {{ ("환경계획학 박사수료 (학위논문 작성 중)" if lang == "ko" else "Doctoral Candidate in Environmental Planning") | dump | safe }},
+    "jobTitle": {{ ("환경계획학 박사수료" if lang == "ko" else "Doctoral Candidate in Environmental Planning") | dump | safe }},
     "affiliation": {
       "@type": "Organization",
       "name": {{ ("서울대학교 환경대학원" if lang == "ko" else "Graduate School of Environmental Studies, Seoul National University") | dump | safe }}
